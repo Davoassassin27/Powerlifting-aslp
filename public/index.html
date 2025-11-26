@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcador de Powerlifting</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>MARCADOR DE POWERLIFTING</h1>
+        <div class="lights-container">
+            <div class="light" id="left"></div>
+            <div class="light" id="center"></div>
+            <div class="light" id="right"></div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        
+        const leftLight = document.getElementById('left');
+        const centerLight = document.getElementById('center');
+        const rightLight = document.getElementById('right');
+        
+        socket.on('initialState', (lights) => {
+            leftLight.className = `light ${lights.left}`;
+            centerLight.className = `light ${lights.center}`;
+            rightLight.className = `light ${lights.right}`;
+        });
+        
+        socket.on('lightChanged', (data) => {
+            const lightElement = document.getElementById(data.position);
+            lightElement.className = `light ${data.color}`;
+        });
+        
+        socket.on('resetLights', (lights) => {
+            leftLight.className = `light ${lights.left}`;
+            centerLight.className = `light ${lights.center}`;
+            rightLight.className = `light ${lights.right}`;
+        });
+    </script>
+</body>
+</html>

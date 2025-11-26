@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Juez</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container judge-control">
+        <h1 id="judgeTitle">CONTROL DE JUEZ</h1>
+        
+        <div class="judge-selector">
+            <button onclick="selectJudge('left')">JUEZ IZQUIERDO</button>
+            <button onclick="selectJudge('center')">JUEZ CENTRAL</button>
+            <button onclick="selectJudge('right')">JUEZ DERECHO</button>
+        </div>
+        
+        <div id="controlPanel" style="display: none;">
+            <div class="button-container">
+                <button class="control-btn white-btn" onclick="setColor('white')">BLANCO</button>
+                <button class="control-btn blue-btn" onclick="setColor('blue')">AZUL (VÁLIDO)</button>
+                <button class="control-btn red-btn" onclick="setColor('red')">ROJO (NULO)</button>
+            </div>
+            
+            <div id="resetContainer" style="display: none;">
+                <button class="reset-btn" onclick="resetBoard()">RESETEAR MARCADOR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        let currentPosition = null;
+        
+        function selectJudge(position) {
+            currentPosition = position;
+            document.getElementById('controlPanel').style.display = 'block';
+            
+            const titles = {
+                'left': 'JUEZ IZQUIERDO',
+                'center': 'JUEZ CENTRAL',
+                'right': 'JUEZ DERECHO'
+            };
+            
+            document.getElementById('judgeTitle').textContent = titles[position];
+            
+            if (position === 'center') {
+                document.getElementById('resetContainer').style.display = 'block';
+            } else {
+                document.getElementById('resetContainer').style.display = 'none';
+            }
+        }
+        
+        function setColor(color) {
+            if (currentPosition) {
+                socket.emit('updateLight', {
+                    position: currentPosition,
+                    color: color
+                });
+            }
+        }
+        
+        function resetBoard() {
+            socket.emit('reset');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+version: "2"
+authtoken: 1wYy4ZqErzEtzdWs9T0teX44823_2qpLD8imPbLX8dk6wNPSx
+tunnels:
+  powerlifting:
+    proto: http
+    addr: 3000
+    inspect: true
